@@ -1,7 +1,7 @@
 /**
  * Fixture data for the ReadShelf mock target.
  *
- * 5 articles, 3 books, 2 papers — all titles, authors, and URLs are fictional
+ * 5 articles, 3 books, 2 papers. All titles, authors, and URLs are fictional
  * and exist only to give the mock something concrete to return.
  */
 
@@ -84,7 +84,7 @@ const P = (
 export const FIXTURES: ReadingItemDetail[] = [
   A("art-001", "Designing for Recoverable State", "Mara Whitlock", "https://example.invalid/articles/recoverable-state", "unread", "2026-04-12T10:14:00.000Z", "Saved from a friend's recommendation.", ["systems", "reliability"], 18, null),
   A("art-002", "Backpressure Without Tears", "Inder Pal Singh", "https://example.invalid/articles/backpressure", "reading", "2026-04-15T08:02:00.000Z", null, ["systems", "queues"], 22, null),
-  A("art-003", "What Actually Breaks at 3am", "Yvonne Castille", "https://example.invalid/articles/breaks-at-3am", "finished", "2026-03-30T18:55:00.000Z", "Reread — second pass surfaced the rate-limit anti-pattern.", ["incidents", "on-call"], 15, "2026-04-01T20:11:00.000Z"),
+  A("art-003", "What Actually Breaks at 3am", "Yvonne Castille", "https://example.invalid/articles/breaks-at-3am", "finished", "2026-03-30T18:55:00.000Z", "Reread, second pass surfaced the rate-limit anti-pattern.", ["incidents", "on-call"], 15, "2026-04-01T20:11:00.000Z"),
   A("art-004", "The Quiet Cost of Schemaless JSON", "Dimitri Sokolov", "https://example.invalid/articles/schemaless-cost", "unread", "2026-04-22T09:30:00.000Z", null, ["data", "validation"], 12, null),
   A("art-005", "Cookies Are Not Tokens", "Neela Ramirez", "https://example.invalid/articles/cookies-not-tokens", "unread", "2026-04-25T14:48:00.000Z", null, ["auth", "security"], 9, null),
   B("bk-001", "The Patient Tortoise", "Felix Quigley", "reading", "2026-02-10T00:00:00.000Z", "Borrowed from the library; due back end of May.", ["fiction", "novella"], 240, null),

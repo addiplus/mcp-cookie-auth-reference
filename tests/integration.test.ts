@@ -34,7 +34,7 @@ describe("integration: MCP tools <-> Hono mock target", () => {
     baseUrl = `http://127.0.0.1:${addr.port}`;
     stop = () => server.close();
 
-    // Login flow — capture the session_id the mock issues.
+    // Login flow, capture the session_id the mock issues.
     const loginRes = await fetch(`${baseUrl}/login`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },

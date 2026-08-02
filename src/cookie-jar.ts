@@ -6,7 +6,7 @@
  * `READSHELF_COOKIE_SET_AT` and emits a warning past `warnDays` (default 7)
  * and `isExpired: true` past `maxAgeDays` (default 14).
  *
- * The jar never writes the cookie value to disk — only the set-at timestamp.
+ * The jar never writes the cookie value to disk, only the set-at timestamp.
  */
 
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
@@ -71,7 +71,7 @@ export class CookieJar {
   /**
    * Compute current cookie status: age, source, and warning state.
    * In file mode, the first call writes the current time to the timestamp file.
-   * @returns A `CookieStatus` snapshot — safe to log (no cookie value inside).
+   * @returns A `CookieStatus` snapshot, safe to log (no cookie value inside).
    */
   getStatus(): CookieStatus {
     const setAtDate = this._resolveSetAtDate();
@@ -87,13 +87,13 @@ export class CookieJar {
 
     let warning: string | null = null;
     if (isExpired) {
-      warning = `Cookie expired — ${Math.floor(ageDays)} days old (max ${this._maxAgeDays}).`;
+      warning = `Cookie expired: ${Math.floor(ageDays)} days old (max ${this._maxAgeDays}).`;
       this._logger?.warn(
         { ageDays: Math.floor(ageDays), maxAgeDays: this._maxAgeDays },
         "cookie expired",
       );
     } else if (needsRefresh) {
-      warning = `Cookie expiring soon — ${Math.floor(remainingDays)} days remaining.`;
+      warning = `Cookie expiring soon: ${Math.floor(remainingDays)} days remaining.`;
       this._logger?.warn(
         { ageDays: Math.floor(ageDays), remainingDays: Math.floor(remainingDays) },
         "cookie nearing expiry",
@@ -126,18 +126,18 @@ export class CookieJar {
         const raw = readFileSync(this._timestampFile, "utf-8").trim();
         const d = new Date(raw);
         if (!Number.isNaN(d.getTime())) return d;
-        // Corrupt content — overwrite with current time and treat as fresh.
+        // Corrupt content, overwrite with current time and treat as fresh.
         const now = new Date();
         writeFileSync(this._timestampFile, now.toISOString());
         return now;
       }
-      // First run — record now.
+      // First run, record now.
       const now = new Date();
       writeFileSync(this._timestampFile, now.toISOString());
       return now;
     }
 
-    // No source available — assume the cookie was just set.
+    // No source available, assume the cookie was just set.
     return new Date();
   }
 }

@@ -5,7 +5,7 @@
  * a typed `SchemaDriftError` (with a field-level diff) instead of a cryptic
  * `Cannot read property of undefined` deep inside a tool handler.
  *
- * All object schemas use `.passthrough()` — we want to detect MISSING required
+ * All object schemas use `.passthrough()` because we want to detect MISSING required
  * fields, not reject NEW fields the upstream might add over time.
  */
 

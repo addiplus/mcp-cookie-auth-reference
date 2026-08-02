@@ -50,7 +50,7 @@ export interface CreateServerOptions {
   baseUrl: string;
 }
 
-/** Logger contract — minimal subset of pino we depend on. */
+/** Logger contract, minimal subset of pino we depend on. */
 export interface Logger {
   info(obj: Record<string, unknown>, msg?: string): void;
   warn(obj: Record<string, unknown>, msg?: string): void;

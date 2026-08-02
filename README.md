@@ -2,8 +2,8 @@
 
 A reference MCP server for the most awkward kind of upstream: a web service
 with no public API, where the only way in is the same session cookie a browser
-uses. This pattern shows up everywhere — internal tools, legacy SaaS, vendor
-portals built before "API" was a checkbox — and it has its own failure modes
+uses. This pattern shows up everywhere: internal tools, legacy SaaS, vendor
+portals built before "API" was a checkbox. It has its own failure modes
 that token-bearer MCP servers never see.
 
 This repo is the pattern, sanitized and self-contained. The fictional target
@@ -27,7 +27,7 @@ mock-target/
 ├── server.ts          # Hono app pretending to be ReadShelf
 └── fixtures.ts        # 5 articles, 3 books, 2 papers
 
-tests/                  # vitest suite — cookie jar, fetch client, tools, e2e
+tests/                  # vitest suite: cookie jar, fetch client, tools, e2e
 ```
 
 ## Architecture, in three layers
@@ -36,7 +36,7 @@ tests/                  # vitest suite — cookie jar, fetch client, tools, e2e
 either `READSHELF_SESSION_COOKIE` (env, preferred for serverless) or from a
 timestamp file on disk (long-running process). It tracks `READSHELF_COOKIE_SET_AT`
 so the operator gets a warning before the cookie silently expires. The cookie
-value is never written to the timestamp file — only the ISO timestamp.
+value is never written to the timestamp file, only the ISO timestamp.
 
 **2. Fetch client.** Every upstream call goes through one resilient `request()`.
 It applies three retry policies in priority order:
@@ -47,7 +47,7 @@ It applies three retry policies in priority order:
 - `429` → honors `Retry-After` (clamped at 30s by default), then retries.
 
 After a successful 2xx, the JSON body is parsed against a zod schema. A
-mismatch throws `SchemaDriftError` carrying a field-level diff — much easier
+mismatch throws `SchemaDriftError` carrying a field-level diff, much easier
 to triage than `Cannot read property of undefined` from inside a handler.
 
 **3. Tools.** Six MCP tools wrap the upstream operations:
@@ -108,7 +108,7 @@ Override with the `warnDays` and `maxAgeDays` constructor options.
 | `RateLimitError`          | 429 with no actionable `Retry-After`.            |
 | `SchemaDriftError`        | 2xx body fails zod parse (field-level issues attached). |
 | `NetworkError`            | 5xx after retry budget, or unparseable JSON.     |
-| `TargetUnreachableError`  | DNS / ECONNREFUSED / timeout — no HTTP status.   |
+| `TargetUnreachableError`  | DNS / ECONNREFUSED / timeout, no HTTP status.    |
 
 Every error carries `operation` and `url` for log triage. None embed cookies.
 
@@ -127,11 +127,11 @@ npm test
 
 `tests/` contains:
 
-- `cookie-jar.test.ts` — env/file load, age thresholds, expiry warnings, redaction.
-- `fetch-client.test.ts` — happy path, 401 → re-auth → retry, 429 + Retry-After,
+- `cookie-jar.test.ts`: env/file load, age thresholds, expiry warnings, redaction.
+- `fetch-client.test.ts`: happy path, 401 → re-auth → retry, 429 + Retry-After,
   500 → 3 retries → fail, schema drift, transport failure.
-- `tools.test.ts` — every tool's happy path against an injected fetch.
-- `integration.test.ts` — stands up the mock target on a random port, registers
+- `tools.test.ts`: every tool's happy path against an injected fetch.
+- `integration.test.ts`: stands up the mock target on a random port, registers
   the tools, and runs end-to-end calls including a real cookie round-trip.
 
 ## Why this exists
@@ -143,6 +143,6 @@ the design written down once, in a form that compiles.
 
 ## License
 
-MIT — see `LICENSE`.
+MIT, see `LICENSE`.
 
 Author: Joe Smith. Public work at [github.com/addiplus](https://github.com/addiplus).

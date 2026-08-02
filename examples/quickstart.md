@@ -36,7 +36,7 @@ six tools advertised:
 - `search_library`
 - `get_item_details`
 
-Try `list_reading_list` with `{ "status": "unread" }` — the mock target returns
+Try `list_reading_list` with `{ "status": "unread" }`. The mock target returns
 five unread items by default. Then call `add_to_list` with a URL, then
 `mark_finished` on the returned id. Every call should round-trip in under 50ms
 locally.

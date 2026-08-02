@@ -1,4 +1,4 @@
-# Mock target — fictional ReadShelf
+# Mock target: fictional ReadShelf
 
 A Hono app that pretends to be a session-cookie-authenticated reading-list
 service called ReadShelf. Used by the integration test and as a local sandbox

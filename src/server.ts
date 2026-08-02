@@ -3,7 +3,7 @@
  *
  * Each call to `createServer` returns a fresh, fully-wired McpServer ready to
  * accept a transport (stdio in `index.ts`, or HTTP if you fork this for that).
- * No singletons — supports stateless HTTP where every request needs its own
+ * No singletons, supports stateless HTTP where every request needs its own
  * server instance.
  */
 
@@ -37,7 +37,7 @@ export function createServer(args: CreateServerArgs): McpServer {
 
   // The SDK's McpServer doesn't widen its `tool` signature in a way our
   // local helper type can match precisely without copying SDK internals.
-  // We pass it through — the SDK validates the schema at registration.
+  // We pass it through, the SDK validates the schema at registration.
   registerTools(server as unknown as Parameters<typeof registerTools>[0], args.fetchClient, args.cookieJar);
 
   return server;

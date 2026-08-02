@@ -3,10 +3,10 @@
  *
  * Each error carries enough context (URL, operation, cookie state) to make
  * upstream incidents debuggable from log lines alone. Cookies are NEVER
- * embedded in error messages — see `logger.ts` for the redaction policy.
+ * embedded in error messages, see `logger.ts` for the redaction policy.
  */
 
-/** Base class — every error this package throws extends this. */
+/** Base class, every error this package throws extends this. */
 export class BaseUpstreamError extends Error {
   /** Human-readable operation that failed (e.g. `"GET /list"`). */
   readonly operation: string;

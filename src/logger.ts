@@ -15,7 +15,7 @@ const REDACT_KEY_PATTERN = /cookie/i;
 
 /**
  * Walk an object and replace any cookie-bearing values with a redaction marker.
- * Returns a new object — never mutates the input.
+ * Returns a new object, never mutates the input.
  */
 export function redactCookies(value: unknown): unknown {
   if (value === null || value === undefined) return value;

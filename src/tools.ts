@@ -1,7 +1,7 @@
 /**
  * MCP tool registration for the ReadShelf reference server.
  *
- * Six tools — five wrap upstream operations, plus `get_cookie_status` for
+ * Six tools: five wrap upstream operations, plus `get_cookie_status` for
  * diagnostics. Every handler validates inputs via zod, calls FetchClient
  * with the matching response schema, and rewrites typed errors into stable
  * MCP text content. Cookies never appear in returned text.
@@ -25,7 +25,7 @@ import {
   SearchResponseSchema,
 } from "./schemas.js";
 
-// MCP server interface — typed loosely because the SDK's exact type lives in
+// MCP server interface, typed loosely because the SDK's exact type lives in
 // `@modelcontextprotocol/sdk/server/mcp.js`. The constraint is `.tool()` exists.
 interface McpServerLike {
   tool: (
@@ -127,7 +127,7 @@ export function registerTools(
         if (data.items.length === 0) return textResult("Reading list is empty.");
         const lines = data.items.map(
           (i) =>
-            `- [${i.status}] ${i.title}${i.author ? ` — ${i.author}` : ""} (${i.kind}, id: ${i.id})`,
+            `- [${i.status}] ${i.title}${i.author ? `, ${i.author}` : ""} (${i.kind}, id: ${i.id})`,
         );
         return textResult(`Found ${data.items.length} item(s):\n\n${lines.join("\n")}`);
       } catch (err) {
@@ -152,7 +152,7 @@ export function registerTools(
         );
         const a = data.added;
         return textResult(
-          `Added: "${a.title}"${a.author ? ` — ${a.author}` : ""} (${a.kind}, id: ${a.id})`,
+          `Added: "${a.title}"${a.author ? `, ${a.author}` : ""} (${a.kind}, id: ${a.id})`,
         );
       } catch (err) {
         return errorResult(describeError(err, cookieJar));
@@ -192,7 +192,7 @@ export function registerTools(
         .min(1)
         .max(50)
         .optional()
-        .describe("Max results (1–50). Default 10."),
+        .describe("Max results (1 to 50). Default 10."),
     },
     async ({ query, limit }: { query: string; limit?: number }) => {
       try {
@@ -205,7 +205,7 @@ export function registerTools(
         }
         const lines = data.results.map(
           (r) =>
-            `- ${r.title}${r.author ? ` — ${r.author}` : ""} (${r.kind}, ${r.status}, id: ${r.id})`,
+            `- ${r.title}${r.author ? `, ${r.author}` : ""} (${r.kind}, ${r.status}, id: ${r.id})`,
         );
         return textResult(
           `Found ${data.results.length} result(s) for "${query}":\n\n${lines.join("\n")}`,

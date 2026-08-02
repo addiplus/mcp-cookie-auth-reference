@@ -1,5 +1,5 @@
 /**
- * Hono mock target — pretends to be ReadShelf.
+ * Hono mock target, pretends to be ReadShelf.
  *
  * Six endpoints: POST /login (sets session_id), GET /list, POST /add,
  * POST /finish/:id, GET /search, GET /items/:id. Default response format
@@ -143,7 +143,7 @@ export function buildMockTarget(options: MockTargetOptions = {}): Hono {
   return app;
 }
 
-// Standalone runner — only fires when invoked directly via tsx/bun.
+// Standalone runner, only fires when invoked directly via tsx/bun.
 const isDirectRun =
   typeof process !== "undefined" &&
   process.argv[1] !== undefined &&

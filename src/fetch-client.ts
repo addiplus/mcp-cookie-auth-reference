@@ -29,7 +29,7 @@ export type ReauthHook = () => Promise<boolean>;
 export type FetchImpl = (input: string, init?: RequestInit) => Promise<Response>;
 
 export interface FetchClientOptions {
-  /** Cookie jar — provides the session cookie on every request. */
+  /** Cookie jar, provides the session cookie on every request. */
   cookieJar: CookieJar;
   /** Base URL prefix for all requests (e.g. `https://readshelf.example.com`). */
   baseUrl: string;
@@ -52,7 +52,7 @@ export interface RequestOptions {
   method?: "GET" | "POST" | "PUT" | "DELETE" | "PATCH";
   /** Path appended to the base URL (e.g. `/list`). */
   path: string;
-  /** Optional JSON body — will be stringified and Content-Type set. */
+  /** Optional JSON body. Will be stringified and Content-Type set. */
   body?: unknown;
   /** Optional query params. */
   query?: Record<string, string | number | undefined>;
@@ -115,7 +115,7 @@ export class FetchClient {
         "schema drift detected",
       );
       throw new SchemaDriftError(
-        `Response shape changed for ${operation} — ${issues.length} field issue(s).`,
+        `Response shape changed for ${operation}: ${issues.length} field issue(s).`,
         operation,
         url,
         issues,
